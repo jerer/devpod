@@ -39,7 +39,7 @@ const WorkspaceBusyFile = "workspace.lock"
 func DefaultAgentDownloadURL() string {
 	devPodAgentURL := os.Getenv(EnvDevPodAgentURL)
 	if devPodAgentURL != "" {
-		return strings.TrimSuffix(devPodAgentURL, "/") + "/"
+		return devPodAgentURL
 	}
 
 	if version.GetVersion() == version.DevVersion {

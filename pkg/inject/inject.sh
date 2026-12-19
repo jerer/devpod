@@ -65,9 +65,9 @@ inject() {
 }
 
 download() {
-  DOWNLOAD_URL="{{ .DownloadAmd }}"
+  DOWNLOAD_URL={{ .DownloadAmd }}
   if is_arm; then
-    DOWNLOAD_URL="{{ .DownloadArm }}"
+    DOWNLOAD_URL={{ .DownloadArm }}
   fi
   iteration=1
   max_iteration=3
@@ -80,10 +80,10 @@ download() {
 
     cmd_status=""
     if command_exists curl; then
-        $sh_c "curl -fsSL $DOWNLOAD_URL -o $INSTALL_PATH.$$" && break
+        $sh_c "curl -fsSL \"$DOWNLOAD_URL\" -o \"$INSTALL_PATH.$$\"" && break
         cmd_status=$?
     elif command_exists wget; then
-        $sh_c "wget -q $DOWNLOAD_URL -O $INSTALL_PATH.$$" && break
+        $sh_c "wget -q \"$DOWNLOAD_URL\" -O \"$INSTALL_PATH.$$\"" && break
         cmd_status=$?
     else
         echo "error: no download tool found, please install curl or wget"

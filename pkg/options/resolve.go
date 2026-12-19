@@ -4,7 +4,6 @@ import (
 	"context"
 	"os"
 	"reflect"
-	"strings"
 
 	"github.com/loft-sh/devpod/pkg/agent"
 	"github.com/loft-sh/devpod/pkg/binaries"
@@ -250,12 +249,12 @@ func ResolveAgentConfig(devConfig *config.Config, provider *provider2.ProviderCo
 func resolveAgentDownloadURL(devConfig *config.Config) string {
 	devPodAgentURL := os.Getenv(agent.EnvDevPodAgentURL)
 	if devPodAgentURL != "" {
-		return strings.TrimSuffix(devPodAgentURL, "/") + "/"
+		return devPodAgentURL
 	}
 
 	contextAgentOption, ok := devConfig.Current().Options[config.ContextOptionAgentURL]
 	if ok && contextAgentOption.Value != "" {
-		return strings.TrimSuffix(contextAgentOption.Value, "/") + "/"
+		return contextAgentOption.Value
 	}
 
 	return agent.DefaultAgentDownloadURL()

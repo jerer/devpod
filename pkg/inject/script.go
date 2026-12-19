@@ -17,9 +17,9 @@ func GenerateScript(script string, params *Params) (string, error) {
 		"InstallFilename": params.InstallFilename(),
 		"PreferDownload":  params.PreferDownload(),
 		"ChmodPath":       params.ChmodPath(),
-		"DownloadBase":    params.DownloadURLs.Base,
-		"DownloadAmd":     params.DownloadURLs.Amd,
-		"DownloadArm":     params.DownloadURLs.Arm,
+		"DownloadBase":    shellQuote(params.DownloadURLs.Base),
+		"DownloadAmd":     shellQuote(params.DownloadURLs.Amd),
+		"DownloadArm":     shellQuote(params.DownloadURLs.Arm),
 	})
 	if err != nil {
 		return "", err
@@ -57,4 +57,8 @@ func (p *Params) ChmodPath() string {
 
 func stripCarriageReturns(script string) string {
 	return strings.ReplaceAll(script, "\r", "")
+}
+
+func shellQuote(value string) string {
+	return "'" + strings.ReplaceAll(value, "'", "'\\''") + "'"
 }
